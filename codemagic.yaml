@@ -1,0 +1,45 @@
+# Builds Speck on Codemagic's Macs, signs it automatically and sends it to TestFlight.
+# Same setup as Magnet Pool. Needs (all set up in the Codemagic website, see README.md):
+#   - the App Store Connect API key under Team integrations → Developer Portal, named exactly: Niteshift
+#     (the one Magnet Pool already uses)
+#   - the Apple Distribution certificate and a "Speck App Store" profile under Code signing identities
+workflows:
+  ios-release:
+    name: Speck – App Store
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Niteshift
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.niteshiftstudio.speck
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install npm packages
+        script: npm ci
+
+      - name: Build the game (store version, testing panel off) and copy it into the iOS project
+        script: npm run sync
+
+      - name: Give every build a new build number (TestFlight rejects repeats)
+        script: |
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $BUILD_NUMBER;/g" ios/App/App.xcodeproj/project.pbxproj
+          grep -m1 "CURRENT_PROJECT_VERSION" ios/App/App.xcodeproj/project.pbxproj
+
+      - name: Set up code signing
+        script: xcode-project use-profiles
+
+      - name: Build the app
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false   # upload only; internal TestFlight testing needs no Beta App Review
+        submit_to_app_store: false

@@ -1,0 +1,18 @@
+{
+  "appId": "com.niteshiftstudio.speck",
+  "appName": "Speck",
+  "webDir": "www",
+  "backgroundColor": "#ffd23f",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#ffd23f",
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": []
+    }
+  }
+}

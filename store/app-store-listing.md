@@ -1,0 +1,47 @@
+# App Store listing — Speck
+*(App Store Connect shows the current limit for each field. Check the name is free before you commit to it.)*
+
+**Name:** Speck: Grow a Tiny Pet *(if taken: "Speck – Tiny Pixel Pet")*
+**Subtitle (28/30):** Be kind, or not. You decide.
+*(Alternative: "It becomes how you treat it", 27/30)*
+**Keywords (97/100):** `virtual pet,tamagotchi,pixel,creature,grow,care,cute,kawaii,pet sim,raise,evolve,retro,daily,tiny`
+**Category:** Games → Simulation *(secondary: Games → Family)*
+**Bundle ID:** `com.niteshiftstudio.speck`
+**SKU:** `speck`
+**Version:** 1.0 · **Copyright:** 2026 Niteshift Studio
+**Price:** Free. No adverts and no in-app purchases in this version.
+**Privacy Policy URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html`
+**Support URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html#support`
+*(These two links only work once GitHub Pages is switched on; see the README.)*
+
+**Promotional text (149/170):**
+Four pixels drift onto your screen. Feed it, stroke it and say kind things, and in 28 days it grows into one of 24 creatures. Which one is up to you.
+
+**Description:**
+Speck starts as almost nothing: four pixels floating around your screen.
+
+Feed it and it will have grown the next time you look. Stroke it gently. Tell it something kind, out loud or by typing. Over 28 days it passes through 12 stages and becomes one of 24 creatures, and which one depends entirely on how you treated it.
+
+Care for it well and it grows bright and beautiful, collects tokens and fills its home with treasures. Starve it, overfeed it, shake the phone or say cruel things and it turns moody, sluggish and scruffy, and it will tell you so.
+
+• 24 creatures to discover across four families
+• Your words matter: it understands more as it grows up, and answers back
+• Speak or type – ask it what it wants and it will tell you
+• 24 things for its home, with new colour sets unlocked by every pet you raise
+• The home you build is passed on to the next speck
+• Come back every day for a streak bonus that rains tokens
+• Day and night follow your own clock
+• Gentle reminders when it's hungry – never at night
+• No account, no adverts, no purchases. Everything stays on your phone.
+
+When the 28 days are up, your creature joins the album and a new speck drifts in. Can you find all 24?
+
+**Screenshots.** One set of six, 1320 × 2868, in `store/screenshots-iphone-6.9in/`, for the 6.9-inch iPhone slot. App Store Connect scales them down for smaller iPhones. The app is iPhone-only, so no iPad set is needed. Upload them in number order.
+
+**App Privacy:** choose **Data Not Collected**. The game has no adverts, analytics, accounts or server; the pet is saved only on the phone. Speech is turned into text by Apple's own speech recognition, which Apple doesn't count as you collecting data.
+
+**Age rating:** answer **None / No** to every question (violence, mature themes, medical, chance-based activities, web access, user-generated content, messaging and chat, advertising, parental controls). Expect 4+.
+Leave "Made for Kids" off. It can't be undone, and it would stop you adding adverts later.
+
+**App Review notes:**
+Speck is a virtual pet that grows in real time over 28 days, so a new pet is a tiny speck at first and grows a stage about every two and a third days. No login is needed and the game works offline. Feed (Feed button), stroke (drag gently on the pet) and talk (Talk button, by typing or the microphone) to care for it. The Album shows all 24 creatures it could become, as silhouettes until each is raised. The microphone is used only when the player taps the microphone button in the Talk panel; speech is converted to text by Apple's speech recognition and is not stored or sent to us. Reminder notifications are local only, are requested after the first feed, and are never sent between 9pm and 8am. Shaking the phone is detected with the motion sensors and upsets the pet. The app has no adverts, no purchases and makes no network requests of its own.
