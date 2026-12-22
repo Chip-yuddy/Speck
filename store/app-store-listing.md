@@ -1,4 +1,6 @@
 # App Store listing — Speck
+
+> **Version 1.0** was submitted on 22 Dec 2026 with build 1, which has no adverts. Its App Privacy answer is "Data Not Collected" and the age rating says Advertising: No. Everything below describes **1.0.1**, the update with adverts. When you submit 1.0.1, switch App Privacy to the AdMob answers and Advertising to Yes, and paste in the new description and review notes.
 *(App Store Connect shows the current limit for each field. Check the name is free before you commit to it.)*
 
 **Name:** Speck
