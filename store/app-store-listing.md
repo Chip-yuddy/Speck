@@ -1,11 +1,11 @@
 # App Store listing — Speck
 *(App Store Connect shows the current limit for each field. Check the name is free before you commit to it.)*
 
-**Name:** Speck: Grow a Tiny Pet *(if taken: "Speck – Tiny Pixel Pet")*
-**Subtitle (28/30):** Be kind, or not. You decide.
-*(Alternative: "It becomes how you treat it", 27/30)*
-**Keywords (97/100):** `virtual pet,tamagotchi,pixel,creature,grow,care,cute,kawaii,pet sim,raise,evolve,retro,daily,tiny`
-**Category:** Games → Simulation *(secondary: Games → Family)*
+**Name:** Speck
+**Subtitle:** Grow your pet your way
+**Keywords (98/100):** `virtual pet,digital pet,pixel,creature,grow,care,cute,kawaii,pet sim,raise,evolve,retro,daily,tiny`
+*(No trademarked names such as "Tamagotchi": Apple rejects them in keywords.)*
+**Category:** Games → Family and Simulation
 **Bundle ID:** `studio.niteshift.speck`
 **SKU:** `speck-001` · **Apple ID:** `6850290844`
 **Version:** 1.0 · **Copyright:** 2026 Niteshift Studio
@@ -36,7 +36,7 @@ Care for it well and it grows bright and beautiful, collects tokens and fills it
 
 When the 28 days are up, your creature joins the album and a new speck drifts in. Can you find all 24?
 
-**Screenshots.** One set of six, 1320 × 2868, in `store/screenshots-iphone-6.9in/`, for the 6.9-inch iPhone slot. App Store Connect scales them down for smaller iPhones. The app is iPhone-only, so no iPad set is needed. Upload them in number order.
+**Screenshots.** App Store Connect's main iPhone slot is now "iPhone with Dynamic Island (medium display)", which takes the 1206 × 2622 set in `store/screenshots-iphone-6.3in/`. The 1320 × 2868 set in `store/screenshots-iphone-6.9in/` is for the larger-display slot, if you add one. The app is iPhone-only, so no iPad set is needed. Upload them in number order.
 
 **App Privacy:** choose **Data Not Collected**. The game has no adverts, analytics, accounts or server; the pet is saved only on the phone. Speech is turned into text by Apple's own speech recognition, which Apple doesn't count as you collecting data.
 
