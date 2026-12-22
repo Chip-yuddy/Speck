@@ -67,6 +67,15 @@
 	<string>Speck listens only while you tap the microphone, so you can say kind words to your pet out loud.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Speck turns what you say into words so your pet can understand you. Nothing you say is stored.</string>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-8563973058598156~7353841717</string>
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>NSMotionUsageDescription</key>
 	<string>Speck notices when the phone is shaken, because your pet does not like it.</string>
 </dict>

@@ -1,0 +1,7 @@
+{
+  "_read_me": "Speck's live AdMob IDs (publisher pub-8563973058598156, AdMob app 'Speck'). Set testAds to true only for testing; npm run build:test always uses test adverts.",
+  "admobAppId": "ca-app-pub-8563973058598156~7353841717",
+  "bannerAdUnit": "ca-app-pub-8563973058598156/4900416262",
+  "rewardedAdUnit": "ca-app-pub-8563973058598156/1835269227",
+  "testAds": false
+}

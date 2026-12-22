@@ -29,6 +29,8 @@ This is the iPhone app version of Speck, built with Capacitor 8 in the same layo
 - **Reminders:** asked for after the first feed. Hungry, starving, grown, tokens found and fully grown. Never between 9pm and 8am. On/off in Settings.
 - **Voice:** Apple's speech recognition, through the microphone button in Talk. Stops by itself after a short pause.
 - **Haptics:** on strokes, feeding, tokens and shaking.
+- **Adverts (Google AdMob):** a banner pops in at the top for 30 seconds after every 3 minutes of play, and the Shop offers a reward advert (+5 tokens, up to 5 a day). Non-personalised, family-rated (General), with Google's UK/EU consent message. The IDs live in `ads.config.json`; `npm run build:test` always uses test adverts.
+- **Reminders check:** Settings → Test a reminder sends one in 10 seconds (leave the app to see it).
 
 ## One-off setup
 

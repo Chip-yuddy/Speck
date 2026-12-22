@@ -93,6 +93,7 @@ h1{font-family:var(--display);font-weight:400;font-size:36px;margin:0 0 2px;flex
 .tools{display:flex;flex-wrap:wrap;gap:9px;padding-bottom:3px}
 .end{position:absolute;inset:0;background:rgba(255,224,110,.97);z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
 .end.on{display:flex}
+body.adtop .app{padding-top:calc(12px + env(safe-area-inset-top,0px) + var(--adh,60px))}
 .bonus{position:absolute;left:0;right:0;top:24%;z-index:4;display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none;text-align:center}
 .bonus.on{display:flex;animation:bonusIn .45s cubic-bezier(.2,1.6,.4,1)}
 .bonus b{font-family:var(--display);font-weight:400;font-size:46px;line-height:1;color:#ffd43b;text-shadow:var(--outline),0 6px 0 var(--text);transform:rotate(-4deg);animation:bonusFlash .5s steps(1) infinite}
@@ -219,7 +220,7 @@ function tint(hex,k){
 }
 function setsOpen(){return Math.min(SETS.length,S.gen||1);}
 function wearOf(id){return (S.wear&&S.wear[id])||0;}
-function ensure(o){if(!o.gen)o.gen=1;if(!o.colors){o.colors={};for(var i=0;i<o.items.length;i++)o.colors[o.items[i]]=[0];}if(!o.wear)o.wear={};if(!o.opts)o.opts={sound:true,remind:null};if(!o.streak)o.streak={day:0,n:0};return o;}
+function ensure(o){if(!o.gen)o.gen=1;if(!o.colors){o.colors={};for(var i=0;i<o.items.length;i++)o.colors[o.items[i]]=[0];}if(!o.wear)o.wear={};if(!o.opts)o.opts={sound:true,remind:null};if(!o.streak)o.streak={day:0,n:0};if(!o.ad)o.ad={t:0,day:0,n:0};return o;}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
@@ -236,6 +237,7 @@ function fresh(prev){
     seenStage:1,final:null,skew:prev?prev.skew:0,seed:Math.floor(Math.random()*1e6),
     caps:{hour:0,strokes:0,kind:0},hinted:false,
     streak:prev&&prev.streak?{day:prev.streak.day,n:prev.streak.n}:{day:0,n:0},
+    ad:prev&&prev.ad?{t:prev.ad.t,day:prev.ad.day,n:prev.ad.n}:{t:0,day:0,n:0},
     gen:prev?(prev.gen||1)+1:1,colors:prev&&prev.colors?JSON.parse(JSON.stringify(prev.colors)):{},wear:prev&&prev.wear?JSON.parse(JSON.stringify(prev.wear)):{},opts:prev&&prev.opts?{sound:prev.opts.sound,remind:prev.opts.remind,intro:prev.opts.intro}:{sound:true,remind:null}};
 }
 function load(){
@@ -246,13 +248,15 @@ function load(){
 var STORE=false;/*BUILD:STORE*/
 var CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
 function plug(n){try{return NATIVE&&(!CAP.isPluginAvailable||CAP.isPluginAvailable(n))?CAP.registerPlugin(n):null;}catch(e){return null;}}
-var NP={prefs:plug('Preferences'),notif:plug('LocalNotifications'),hap:plug('Haptics'),speech:plug('SpeechRecognition'),app:plug('App'),bridge:plug('SpeckBridge')};
+var NP={prefs:plug('Preferences'),notif:plug('LocalNotifications'),hap:plug('Haptics'),speech:plug('SpeechRecognition'),ads:plug('AdMob'),app:plug('App'),bridge:plug('SpeckBridge')};
 function quiet(pr){if(pr&&pr.catch)pr.catch(function(){});}
 function buzz(kind){if(!NP.hap)return;try{quiet(kind==='warn'?NP.hap.notification({type:'WARNING'}):NP.hap.impact({style:kind==='med'?'MEDIUM':'LIGHT'}));}catch(e){}}
 var hadLocal=false,localLast=0,nativeT=0,nativeTimer=0,nativeReady=!NATIVE,adopting=false;
 function nativeSave(){if(!NP.prefs||!nativeReady||adopting)return;nativeT=Date.now();try{quiet(NP.prefs.set({key:KEY,value:JSON.stringify(S)}));}catch(e){}}
+var remindT=0;
 function save(){
   if(adopting)return;
+  if(NP.notif&&S&&S.opts&&S.opts.remind&&Date.now()-remindT>60000){remindT=Date.now();remind();}
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   if(NP.prefs){if(Date.now()-nativeT>2000)nativeSave();else{clearTimeout(nativeTimer);nativeTimer=setTimeout(nativeSave,2100);}}
 }
@@ -321,9 +325,14 @@ function remind(){
     if(list.length)return NP.notif.schedule({notifications:list});
   }));}catch(e){}
 }
+function testRemind(){
+  if(!NP.notif)return;
+  try{quiet(NP.notif.schedule({notifications:[{id:9,title:S.name,body:'This is how '+S.name+'\'s reminders will look.',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true}}]}));}catch(e){}
+  toast('A test reminder arrives in 10 seconds. Leave the app now to see it.',6000);
+}
 function askRemind(){
   if(!NP.notif)return;
-  NP.notif.requestPermissions().then(function(r){S.opts.remind=!!(r&&r.display==='granted');save();if(!S.opts.remind)toast('Reminders are switched off in your phone\'s Settings for this app.');if(openSheet==='settings')renderSheet();}).catch(function(){});
+  NP.notif.requestPermissions().then(function(r){S.opts.remind=!!(r&&r.display==='granted');remindT=0;save();if(!S.opts.remind)toast('Reminders are switched off in your phone\'s Settings for this app.');if(openSheet==='settings')renderSheet();}).catch(function(){});
 }
 /* home-screen widget + iCloud copy */
 function widgetPush(){
@@ -335,7 +344,79 @@ function widgetPush(){
       lifeDays:LIFE_DAYS,stages:STAGES,fullPerHour:3.6,sprite:cv.toDataURL('image/png'),save:JSON.stringify(S)}));
   }catch(e){}
 }
-function away(){save();nativeSave();remind();widgetPush();}
+/* ---------- adverts (iPhone app only) ----------
+   A banner pops in at the top after every 3 minutes of play, stays 30 seconds, then goes.
+   In the Shop, players can watch a reward advert for 5 tokens, up to 5 times a day.
+   scripts/build-www.mjs fills in the ad units from ads.config.json; in a browser there are no adverts. */
+var ADS={banner:'__ADMOB_BANNER__',reward:'__ADMOB_REWARDED__',testing:'__ADMOB_TESTING__'!=='false',every:180,stay:30,tokens:5,perDay:5};
+var adv={ok:false,started:false,privacy:false,bannerOn:false,bannerT:0,rewardReady:false,rewardBusy:false,rewarded:false};
+function adsOn(){return !!(NP.ads&&ADS.banner.indexOf('__')!==0);}
+function adsInit(){
+  if(!adsOn()||adv.started)return;adv.started=true;
+  var A=NP.ads;
+  try{
+    A.addListener('bannerAdSizeChanged',function(z){if(z&&z.height>0){document.documentElement.style.setProperty('--adh',Math.round(z.height)+'px');requestAnimationFrame(resize);}});
+    A.addListener('bannerAdFailedToLoad',function(){bannerHide();});
+    A.addListener('onRewardedVideoAdReward',function(){adv.rewarded=true;});
+    A.addListener('onRewardedVideoAdDismissed',rewardDone);
+    A.addListener('onRewardedVideoAdFailedToShow',rewardDone);
+  }catch(e){}
+  A.initialize({initializeForTesting:ADS.testing,maxAdContentRating:'General'}).then(function(){
+    return A.requestConsentInfo().then(function(c){   // UK/EU privacy message, set up in AdMob → Privacy & messaging
+      adv.privacy=!!(c&&c.privacyOptionsRequirementStatus==='REQUIRED');
+      if(c&&c.isConsentFormAvailable&&c.status==='REQUIRED')return A.showConsentForm();
+    }).catch(function(){});
+  }).then(function(){adv.ok=true;rewardPrepare();}).catch(function(){});
+}
+function adPrivacy(){if(NP.ads)quiet(NP.ads.showPrivacyOptionsForm());}
+function adToday(){var d=calDay();if(S.ad.day!==d){S.ad.day=d;S.ad.n=0;}return ADS.perDay-S.ad.n;}
+function canBanner(){return adv.ok&&!document.hidden&&!introEl.classList.contains('on')&&!$('end').classList.contains('on')&&!adv.rewardBusy;}
+function bannerShow(){
+  if(adv.bannerOn)return;adv.bannerOn=true;adv.bannerT=Date.now();
+  document.body.classList.add('adtop');requestAnimationFrame(resize);
+  quiet(NP.ads.showBanner({adId:ADS.banner,adSize:'ADAPTIVE_BANNER',position:'TOP_CENTER',margin:0,isTesting:ADS.testing,npa:true}));
+}
+function bannerHide(){
+  if(!adv.bannerOn)return;adv.bannerOn=false;
+  document.body.classList.remove('adtop');requestAnimationFrame(resize);
+  if(NP.ads)quiet(NP.ads.removeBanner());
+}
+setInterval(function(){   // counts play time, once a second
+  if(!adsOn()||!S)return;
+  if(adv.bannerOn){if(Date.now()-adv.bannerT>ADS.stay*1000||!canBanner())bannerHide();return;}
+  if(!canBanner())return;
+  S.ad.t+=1;
+  if(S.ad.t>=ADS.every){S.ad.t=0;save();bannerShow();}
+},1000);
+function rewardPrepare(){
+  if(!adv.ok||adv.rewardReady)return;
+  NP.ads.prepareRewardVideoAd({adId:ADS.reward,isTesting:ADS.testing,npa:true}).then(function(){adv.rewardReady=true;if(openSheet==='shop')renderSheet();}).catch(function(){adv.rewardReady=false;setTimeout(rewardPrepare,60000);});
+}
+function rewardRow(){
+  if(!adsOn())return '';
+  var left=adToday(),btn;
+  if(left<=0)btn='<button class="btn plain" type="button" disabled>Back tomorrow</button>';
+  else if(!adv.rewardReady)btn='<button class="btn plain" type="button" disabled>Loading…</button>';
+  else btn='<button class="btn" type="button" data-act="adreward">Watch</button>';
+  return '<div class="row"><div class="what"><b>Watch an advert: +'+ADS.tokens+' ◆</b><br><span class="note">'+Math.max(0,left)+' of '+ADS.perDay+' left today</span></div>'+btn+'</div>';
+}
+function rewardShow(){
+  if(!adv.rewardReady||adv.rewardBusy||adToday()<=0)return;
+  adv.rewardBusy=true;adv.rewarded=false;adv.rewardReady=false;bannerHide();
+  openSheet='';renderSheet();
+  NP.ads.showRewardVideoAd().then(function(){adv.rewarded=true;}).catch(function(){rewardDone();});
+  setTimeout(function(){if(adv.rewardBusy)rewardDone();},120000);   // last resort
+}
+function rewardDone(){
+  if(!adv.rewardBusy)return;adv.rewardBusy=false;
+  if(adv.rewarded){
+    adv.rewarded=false;adToday();S.ad.n++;S.tokens+=ADS.tokens;
+    for(var i=0;i<ADS.tokens;i++)coins.push({n:1,credit:false,bonus:true,delay:0.4+i*0.3,placed:false,life:70});
+    S.happy=clamp(S.happy+4,0,100);buzz('med');snd('gift');toast('<b>+'+ADS.tokens+' ◆</b> Thanks for watching!');save();hud();
+  }
+  rewardPrepare();
+}
+function away(){save();nativeSave();remind();widgetPush();bannerHide();}
 
 /* ---------- rules ---------- */
 function ageMs(t){return (t==null?now():t)-S.born;}
@@ -711,17 +792,17 @@ function checkEnd(){
   $('btnNew').onclick=function(){S=fresh(S);spriteKey='';save();endEl.classList.remove('on');hud();toast('<b>A new speck has drifted in.</b>'+(S.gen<=SETS.length?'<br>New colour in the shop: '+SETS[S.gen-1].n+'.':''),6000);};
 }
 /* daily streak: open the app on consecutive days, earn that many tokens */
-var bonusT=0,KIND_MULT=[1,1,1,1,1,1],FLOOD_MAX=80,lastCoinSnd=0;
+var bonusT=0,FLOOD_MAX=80,lastCoinSnd=0;
 function calDay(){var d=new Date(now());return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/DAY);}
 function streakCheck(){
   var today=calDay(),k=S.streak;
   if(k.day===today)return;
   k.n=(k.day===today-1)?k.n+1:1;k.day=today;
   if(k.n>=2){
-    var tr=tierOf(S.care),mult=KIND_MULT[tr],amt=Math.max(1,Math.round(k.n*mult)),c=Math.min(amt,FLOOD_MAX),el=$('bonus'),i;
+    var amt=k.n,c=Math.min(amt,FLOOD_MAX),el=$('bonus'),i;
     S.tokens+=amt;
     for(i=0;i<c;i++)coins.push({n:i===0?amt-(c-1):1,credit:false,bonus:true,delay:0.7+Math.random()*2.4,placed:false,life:70});
-    el.innerHTML='<b>TOKEN BONUS</b><span>'+k.n+' days in a row'+(mult>1?' · kindness ×'+mult:'')+'</span><span>+'+amt+' ◆</span>';
+    el.innerHTML='<b>TOKEN BONUS</b><span>'+k.n+' days in a row</span><span>+'+amt+' ◆</span>';
     el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
     clearTimeout(bonusT);bonusT=setTimeout(function(){el.classList.remove('on');},4800);
     buzz('med');snd('gift');
@@ -758,7 +839,7 @@ function renderSheet(){
   }else if(openSheet==='talk'){
     h=head('Talk to '+esc(S.name))+'<form class="talk" id="talkForm"><input id="talkInput" type="text" maxlength="80" autocomplete="off" placeholder="Say something"><button class="btn" type="submit">Say it</button>'+(voice.ok?'<button class="btn mic'+(voice.on?' on':'')+'" type="button" id="micBtn" data-act="mic" aria-label="Speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" fill="none"/></svg></button>':'')+'</form><p class="note">'+(stageAt()<2?'Too young to understand words yet. It still likes the attention.':'Knows about '+(knownCount(NICE,stageAt())+knownCount(MEAN,stageAt()))+' words, kind and unkind. It learns more as it grows. You can ask it things too, like what it wants.')+'</p>';
   }else if(openSheet==='shop'){
-    h=head('Shop')+'<p class="note">Six new things each week of a pet\'s life. What you buy stays in the home for good. A token turns up every two hours while it is happy and fed, and a few more fall while you play.</p>'+(S.gen>1?'<p class="note"><b>Colours open:</b> '+SETS.slice(0,setsOpen()).map(function(x){return x.n;}).join(', ')+'. Tap a colour you own to switch to it.</p>':'')+(setsOpen()<SETS.length?'<p class="note">Every pet you raise to the end opens a new colour for all 24 things.</p>':'');
+    h=head('Shop')+rewardRow()+'<p class="note">Six new things each week of a pet\'s life. What you buy stays in the home for good. A token turns up every two hours while it is happy and fed, and a few more fall while you play.</p>'+(S.gen>1?'<p class="note"><b>Colours open:</b> '+SETS.slice(0,setsOpen()).map(function(x){return x.n;}).join(', ')+'. Tap a colour you own to switch to it.</p>':'')+(setsOpen()<SETS.length?'<p class="note">Every pet you raise to the end opens a new colour for all 24 things.</p>':'');
     var wk=weekNow();
     for(var w=1;w<=4;w++){
       h+='<div class="colhead" style="text-align:left">Week '+w+(w>wk?' · opens day '+((w-1)*7+1):'')+'</div>';
@@ -776,7 +857,8 @@ function renderSheet(){
   }else if(openSheet==='settings'){
     h=head('Settings')+'<p class="note">Change your pet\'s name.</p><form class="talk" id="nameForm"><input class="field" id="nameInput" type="text" maxlength="14" value="'+esc(S.name)+'" aria-label="Name"><button class="btn" type="submit">Rename</button></form>'+
       '<div class="row"><div class="what"><b>Sound</b></div><button class="btn'+(S.opts.sound?'':' plain')+'" type="button" data-act="snd" aria-pressed="'+S.opts.sound+'">'+(S.opts.sound?'On':'Off')+'</button></div>'+
-      (NATIVE?'<div class="row"><div class="what"><b>Reminders</b><br><span class="note">When it is hungry, has grown or found tokens. Never at night.</span></div><button class="btn'+(S.opts.remind?'':' plain')+'" type="button" data-act="remind" aria-pressed="'+!!S.opts.remind+'">'+(S.opts.remind?'On':'Off')+'</button></div>':'')+
+      (NATIVE?'<div class="row"><div class="what"><b>Reminders</b><br><span class="note">When it is hungry, has grown or found tokens. Never at night.</span></div><button class="btn'+(S.opts.remind?'':' plain')+'" type="button" data-act="remind" aria-pressed="'+!!S.opts.remind+'">'+(S.opts.remind?'On':'Off')+'</button></div>'+(S.opts.remind?'<div class="row"><div class="what"><b>Test a reminder</b><br><span class="note">Sends one in 10 seconds. Leave the app to see it.</span></div><button class="btn plain" type="button" data-act="remindtest">Send</button></div>':''):'')+
+      (adv.privacy?'<div class="row"><div class="what"><b>Advert privacy</b><br><span class="note">Change your choices about adverts.</span></div><button class="btn plain" type="button" data-act="adprivacy">Choices</button></div>':'')+
       '<div class="tools"><button class="btn plain" type="button" data-act="intro">How to play</button></div><p class="note">Starting over wipes this pet, your tokens, the home and the album.</p><div class="tools"><button class="btn warn" type="button" data-act="reset" id="btnReset">Start over</button></div>';
   }else if(openSheet==='dev'){
     var lk=look();
@@ -815,6 +897,9 @@ sheet.addEventListener('click',function(e){
   if(act==='mic'){micTap();return;}
   if(STORE&&(act==='skip'||act==='tok'||act==='gen'||act==='sprites'))return;
   if(act==='intro'){openSheet='';renderSheet();openIntro(false);return;}
+  if(act==='remindtest'){testRemind();return;}
+  if(act==='adprivacy'){adPrivacy();return;}
+  if(act==='adreward'){rewardShow();return;}
   if(act==='snd'){S.opts.sound=!S.opts.sound;if(S.opts.sound)snd('gift');}
   else if(act==='remind'){if(S.opts.remind){S.opts.remind=false;remind();}else askRemind();}
   else if(act==='close'){openSheet='';}
@@ -1095,7 +1180,7 @@ function renderIntro(){
   var f=introEl.querySelector('.btn.big');if(f&&introPage>0)try{f.focus({preventScroll:true});}catch(e){}
 }
 function openIntro(firstTime){introFirst=firstTime;introPage=0;introEl.classList.add('on');renderIntro();}
-function closeIntro(){introEl.classList.remove('on');introEl.innerHTML='';if(!S.opts.intro){S.opts.intro=true;if(introFirst){S.born=S.last=now();}}save();hud();}
+function closeIntro(){introEl.classList.remove('on');introEl.innerHTML='';if(!S.opts.intro){S.opts.intro=true;if(introFirst){S.born=S.last=now();}}save();hud();adsInit();}
 introEl.addEventListener('click',function(e){
   var b=e.target.closest('[data-i]');if(!b)return;var a=b.getAttribute('data-i');snd('tap');
   if(a==='done')closeIntro();
@@ -1106,6 +1191,7 @@ introEl.addEventListener('click',function(e){
 introEl.addEventListener('submit',function(e){e.preventDefault();var nm=$('introInput').value.trim();if(nm)S.name=nm;snd('gift');closeIntro();});
 if(!S.opts.intro)openIntro(!hadLocal);
 var first=catchUp();dropCoins(first.tokens);report(first);streakCheck();hud();checkEnd();save();
+if(S.opts.intro)adsInit();
 document.addEventListener('visibilitychange',function(){if(document.hidden)away();else tick();});
 if(NP.app){try{NP.app.addListener('pause',away);NP.app.addListener('resume',function(){tick();});}catch(e){}}
 nativeRestore();

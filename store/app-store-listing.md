@@ -9,7 +9,7 @@
 **Bundle ID:** `studio.niteshift.speck`
 **SKU:** `speck-001` · **Apple ID:** `6850290844`
 **Version:** 1.0 · **Copyright:** 2026 Niteshift Studio
-**Price:** Free. No adverts and no in-app purchases in this version.
+**Price:** Free, with adverts (Google AdMob): a banner that pops in at the top for 30 seconds after every 3 minutes of play, and an optional reward advert in the Shop (+5 tokens, up to 5 a day). No in-app purchases.
 **Privacy Policy URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html`
 **Support URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html#support`
 *(These two links only work once GitHub Pages is switched on; see the README.)*
@@ -32,16 +32,20 @@ Care for it well and it grows bright and beautiful, collects tokens and fills it
 • Come back every day for a streak bonus that rains tokens
 • Day and night follow your own clock
 • Gentle reminders when it's hungry – never at night
-• No account, no adverts, no purchases. Everything stays on your phone.
+• No account and no purchases. Watch an optional advert for bonus tokens.
 
 When the 28 days are up, your creature joins the album and a new speck drifts in. Can you find all 24?
 
 **Screenshots.** App Store Connect's main iPhone slot is now "iPhone with Dynamic Island (medium display)", which takes the 1206 × 2622 set in `store/screenshots-iphone-6.3in/`. The 1320 × 2868 set in `store/screenshots-iphone-6.9in/` is for the larger-display slot, if you add one. The app is iPhone-only, so no iPad set is needed. Upload them in number order.
 
-**App Privacy:** choose **Data Not Collected**. The game has no adverts, analytics, accounts or server; the pet is saved only on the phone. Speech is turned into text by Apple's own speech recognition, which Apple doesn't count as you collecting data.
+**App Privacy:** the game itself collects nothing, but Google's AdMob SDK does. Same answers as Magnet Pool and Facewise-XO (non-personalised AdMob):
+- **Location:** Coarse Location. Third-Party Advertising. Not linked to the user, not used for tracking.
+- **Identifiers:** Device ID. Third-Party Advertising. Not linked, not tracking.
+- **Usage Data:** Product Interaction and Advertising Data. Third-Party Advertising and Analytics. Not linked, not tracking.
+- **Diagnostics:** Crash Data and Performance Data. Third-Party Advertising. Not linked, not tracking.
 
-**Age rating:** answer **None / No** to every question (violence, mature themes, medical, chance-based activities, web access, user-generated content, messaging and chat, advertising, parental controls). Expect 4+.
+**Age rating:** answer **None / No** to every question except **Advertising: Yes** (violence, mature themes, medical, chance-based activities, web access, user-generated content, messaging and chat, parental controls). Adverts are limited to the General rating. Expect 4+.
 Leave "Made for Kids" off. It can't be undone, and it would stop you adding adverts later.
 
 **App Review notes:**
-Speck is a virtual pet that grows in real time over 28 days, so a new pet is a tiny speck at first and grows a stage about every two and a third days. No login is needed and the game works offline. Feed (Feed button), stroke (drag gently on the pet) and talk (Talk button, by typing or the microphone) to care for it. The Album shows all 24 creatures it could become, as silhouettes until each is raised. The microphone is used only when the player taps the microphone button in the Talk panel; speech is converted to text by Apple's speech recognition and is not stored or sent to us. Reminder notifications are local only, are requested after the first feed, and are never sent between 9pm and 8am. Shaking the phone is detected with the motion sensors and upsets the pet. The app has no adverts, no purchases and makes no network requests of its own.
+Speck is a virtual pet that grows in real time over 28 days, so a new pet is a tiny speck at first and grows a stage about every two and a third days. No login is needed and the game works offline. Feed (Feed button), stroke (drag gently on the pet) and talk (Talk button, by typing or the microphone) to care for it. The Album shows all 24 creatures it could become, as silhouettes until each is raised. The microphone is used only when the player taps the microphone button in the Talk panel; speech is converted to text by Apple's speech recognition and is not stored or sent to us. Reminder notifications are local only, are requested after the first feed, and are never sent between 9pm and 8am. Shaking the phone is detected with the motion sensors and upsets the pet. Adverts come from Google AdMob: a banner appears at the top for 30 seconds after every 3 minutes of play, and the Shop offers an optional rewarded advert (+5 tokens, up to 5 a day). Adverts are non-personalised and limited to the General content rating; UK/EU players see Google's consent message first. The app has no purchases and makes no network requests of its own apart from the adverts.
