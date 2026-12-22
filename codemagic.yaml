@@ -13,7 +13,7 @@ workflows:
     environment:
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.niteshiftstudio.speck
+        bundle_identifier: studio.niteshift.speck
       node: 22
       xcode: latest
     scripts:

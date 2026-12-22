@@ -33,9 +33,10 @@ This is the iPhone app version of Speck, built with Capacitor 8 in the same layo
 ## One-off setup
 
 ### 1. Apple (in your friend's developer account)
-1. **developer.apple.com → Certificates, Identifiers & Profiles → Identifiers → +** → App IDs → App. Description `Speck`, Bundle ID **Explicit** `com.niteshiftstudio.speck`. No extra capabilities. Register.
-2. **Profiles → +** → **App Store Connect** (under Distribution) → choose the `com.niteshiftstudio.speck` App ID → choose the **Apple Distribution** certificate that Codemagic already uses for Magnet Pool (Codemagic's Code signing identities page shows which one) → name it `Speck App Store` → Generate.
-3. **App Store Connect → Apps → + → New App**: platform iOS, name `Speck: Grow a Tiny Pet`, language English (UK), bundle ID `com.niteshiftstudio.speck`, SKU `speck`, Full Access.
+1. **App ID** (done): `studio.niteshift.speck`, registered in developer.apple.com as "Speck - Grow your pet your way".
+2. **Profiles → +** → **App Store Connect** (under Distribution) → choose the `studio.niteshift.speck` App ID → choose the **Apple Distribution** certificate that Codemagic already uses for Magnet Pool (Codemagic's Code signing identities page shows which one) → name it `Speck App Store` → Generate.
+3. **App Store Connect app record** (done): bundle ID `studio.niteshift.speck`, SKU `speck-001`, Apple ID `6850290844`, English (U.K.).
+   Still to fill in on its App Information page: **Category** (Primary: Games, with subcategories Simulation and Family) and **Content Rights** (answer No: the game has no third-party content).
 
 ### 2. Privacy & support page
 This repo is public, so GitHub can publish the page straight from it: **Settings → Pages → Build and deployment**, Source **Deploy from a branch**, branch `main`, folder `/docs`, Save. After a minute it's at

@@ -8,12 +8,12 @@
 //        customClass="CAPBridgeViewController" customModule="Capacitor"
 //      to
 //        customClass="SpeckViewController" customModule="App" customModuleProvider="target"
-//   3. give the App target the App Groups (group.com.niteshiftstudio.speck) and iCloud key-value storage capabilities
+//   3. give the App target the App Groups (group.studio.niteshift.speck) and iCloud key-value storage capabilities
 
 import Capacitor
 import WidgetKit
 
-let speckGroup = "group.com.niteshiftstudio.speck"
+let speckGroup = "group.studio.niteshift.speck"
 
 @objc(SpeckBridgePlugin)
 public class SpeckBridgePlugin: CAPPlugin, CAPBridgedPlugin {

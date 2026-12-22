@@ -1,12 +1,12 @@
 //  SpeckWidget.swift  –  for a later version, not built yet.
 //  Home-screen widget: shows the pet, its day, and how hungry it is right now.
 //  Needs a Widget Extension target called SpeckWidget, with the same App Group as the app
-//  (group.com.niteshiftstudio.speck). See README.md in this folder.
+//  (group.studio.niteshift.speck). See README.md in this folder.
 
 import WidgetKit
 import SwiftUI
 
-private let speckGroup = "group.com.niteshiftstudio.speck"
+private let speckGroup = "group.studio.niteshift.speck"
 
 struct SpeckEntry: TimelineEntry {
     let date: Date

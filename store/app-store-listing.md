@@ -6,8 +6,8 @@
 *(Alternative: "It becomes how you treat it", 27/30)*
 **Keywords (97/100):** `virtual pet,tamagotchi,pixel,creature,grow,care,cute,kawaii,pet sim,raise,evolve,retro,daily,tiny`
 **Category:** Games → Simulation *(secondary: Games → Family)*
-**Bundle ID:** `com.niteshiftstudio.speck`
-**SKU:** `speck`
+**Bundle ID:** `studio.niteshift.speck`
+**SKU:** `speck-001` · **Apple ID:** `6850290844`
 **Version:** 1.0 · **Copyright:** 2026 Niteshift Studio
 **Price:** Free. No adverts and no in-app purchases in this version.
 **Privacy Policy URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html`
