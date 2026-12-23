@@ -14,7 +14,15 @@
 **Price:** Free, with adverts (Google AdMob): a banner that pops in at the top for 30 seconds after every 3 minutes of play, and an optional reward advert in the Shop (+5 tokens, up to 5 a day). No in-app purchases.
 **Privacy Policy URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html`
 **Support URL:** `https://chip-yuddy.github.io/Speck/privacy-and-support.html#support`
+**Marketing URL (from 1.0.1):** `https://chip-yuddy.github.io/Speck/`. AdMob reads this to find `https://chip-yuddy.github.io/app-ads.txt` and verify the app.
 *(These two links only work once GitHub Pages is switched on; see the README.)*
+
+**What's New in 1.0.1:**
+• Watch an optional advert in the Shop for 5 bonus tokens (up to 5 a day).
+• A small banner advert now appears at the top for 30 seconds after every 3 minutes of play.
+• Reminders fixed: your speck now reliably tells you when it's hungry.
+• New "Test a reminder" option in Settings to check notifications are working.
+• Advert privacy choices in Settings for players in the UK and EU.
 
 **Promotional text (149/170):**
 Four pixels drift onto your screen. Feed it, stroke it and say kind things, and in 28 days it grows into one of 24 creatures. Which one is up to you.
